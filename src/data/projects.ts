@@ -4,6 +4,7 @@ import homelabIcon from "../assets/images/homelab-icon.svg";
 import voiceboardLogo from "../assets/images/voiceboard-logo.svg";
 import wineLotteryLogo from "../assets/images/wine-lottery-icon.svg";
 import wishlyLogo from "../assets/images/wishly-logo.png";
+import { siteConfig } from "../config/site";
 import hLogo from "../icons/h-logo.svg";
 
 export interface Project {
@@ -11,6 +12,7 @@ export interface Project {
   description: string;
   repoUrl: string;
   liveUrl?: string;
+  statusUrl?: string;
   image: ImageMetadata;
   imageAlt: string;
   featured?: boolean;
@@ -26,6 +28,7 @@ export const projects = [
       "My docker-based self-hosted home infrastructure for learning, experimenting, and running both self-hosted services and other personal projects.",
     repoUrl: "https://github.com/halvorot/homelab-docker",
     liveUrl: "https://homelab.halvorteigen.no",
+    statusUrl: siteConfig.links.status,
     image: homelabIcon,
     imageAlt: "Homelab logo",
     featured: true,
