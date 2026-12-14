@@ -252,7 +252,7 @@ test("home page keeps ordered landmarks and editorial content", async () => {
   assert.match(html, />View experience</);
   assert.match(html, /href="#contact"[^>]*>\s*Contact\s*</);
   assert.match(html, /aria-label="Professional overview"/);
-  assert.match(html, /Kotlin · Platform · DevEx/);
+  assert.match(html, /Kotlin · Platform · AI/);
 });
 
 test("skills and certifications use semantic grouped content", async () => {
