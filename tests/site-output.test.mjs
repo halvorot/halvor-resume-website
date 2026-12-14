@@ -90,6 +90,31 @@ test("navigation clears the active section when returning to the hero", async ()
   assert.equal(links[0].attributes.has("aria-current"), false);
 });
 
+test("mobile navigation overlays content and retains dismissal controls", async () => {
+  const source = await readFile(navigationComponentUrl, { encoding: "utf8" });
+
+  assert.match(
+    source,
+    /<nav[\s\S]*?class="[^"\n]*\brelative\b[^"\n]*"/,
+    "the navigation establishes the positioning context for its menu",
+  );
+  assert.match(
+    source,
+    /id="mobile-menu"[\s\S]*?class="[^"\n]*\babsolute\b[^"\n]*\btop-full\b[^"\n]*"/,
+    "the mobile menu is positioned outside document flow below the header",
+  );
+  assert.match(
+    source,
+    /document\.documentElement\.addEventListener\("click", \(\) => setMenuOpen\(false\)\)/,
+    "a click outside the navigation closes the mobile menu",
+  );
+  assert.match(
+    source,
+    /event\.key === "Escape"[\s\S]*?setMenuOpen\(false\)/,
+    "Escape closes the mobile menu",
+  );
+});
+
 test("navigation syncs the section hash with the active section", async () => {
   // Arrange
   const source = await readFile(navigationComponentUrl, { encoding: "utf8" });
@@ -250,7 +275,7 @@ test("home page keeps ordered landmarks and editorial content", async () => {
   );
   assert.match(html, /Hi, I(?:&#39;|’)m/);
   assert.match(html, />View experience</);
-  assert.match(html, /href="#contact"[^>]*>\s*Contact\s*</);
+  assert.match(html, /href="#contact"[^>]*>\s*Get in touch\s*</);
   assert.match(html, /aria-label="Professional overview"/);
   assert.match(html, /Kotlin · Platform · AI/);
 });
@@ -443,7 +468,7 @@ test("contact offers selectable popup booking types", async () => {
   assert.match(html, /aria-controls="call-type-menu"/);
   assert.match(html, /aria-expanded="false"/);
   assert.match(html, /30 minutes · Free/);
-  assert.match(html, /1 hour · NOK 1,200/);
+  assert.match(html, /1 hour · NOK 1,750/);
   assert.equal(embedScripts.length, 1);
   assert.match(embedScripts[0][0], /\basync(?:="")?/);
   assert.match(html, />\s*LinkedIn\s*</);
@@ -616,7 +641,7 @@ test("theme toggle keeps a minimum gap from the desktop action", async () => {
   );
   assert.match(
     navigation,
-    /Download CV[\s\S]*?<\/a>\s*<\/div>[\s\S]*?class="theme-toggle-desktop/,
+    /Get in touch[\s\S]*?<\/a>\s*<\/div>[\s\S]*?class="theme-toggle-desktop/,
   );
   assert.match(
     navigation,
