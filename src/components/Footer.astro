@@ -10,9 +10,7 @@ const consultingPrice = "NOK 1,750";
   aria-labelledby="contact-title"
   class="border-light-accent/10 bg-dark border-t"
 >
-  <div
-    class="section-shell grid gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end"
-  >
+  <div class="section-shell grid gap-8 py-16 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
     <div>
       <p class="section-kicker">Contact</p>
       <h2
@@ -72,9 +70,9 @@ const consultingPrice = "NOK 1,750";
             class="interactive-target hover:bg-light/5 flex w-full cursor-pointer flex-col items-start rounded-lg px-4 py-3 text-left transition-colors"
           >
             <span class="text-light font-semibold">Technical consulting</span>
-            <span class="text-light-accent text-xs"
-              >1 hour · {consultingPrice}</span
-            >
+            <span class="text-light-accent text-xs">
+              1 hour · {consultingPrice}
+            </span>
           </button>
         </div>
       </div>
@@ -101,22 +99,16 @@ const consultingPrice = "NOK 1,750";
 </section>
 
 <footer class="border-light-accent/10 bg-dark border-t">
-  <div
-    class="section-shell flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between"
-  >
+  <div class="section-shell flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
     <a
       href={siteConfig.links.status}
       class="secondary-action flex w-fit max-w-full items-center gap-3 rounded-lg px-4 py-3"
     >
-      <span
-        class="bg-light/5 text-primary-text-hover flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
-      >
+      <span class="bg-light/5 text-primary-text-hover flex h-9 w-9 shrink-0 items-center justify-center rounded-md">
         <Icon name="bi:activity" class="h-5 w-5" aria-hidden="true" />
       </span>
       <span>
-        <span
-          class="text-primary-text-hover block text-sm font-semibold underline underline-offset-4"
-        >
+        <span class="text-primary-text-hover block text-sm font-semibold underline underline-offset-4">
           View service status
         </span>
         <span class="text-light-accent mt-1 block text-xs leading-relaxed">
